@@ -42,12 +42,22 @@ section{scroll-margin-top:20px}
 .brand small{font:500 11px 'Host Grotesk';letter-spacing:.14em;text-transform:uppercase;color:var(--cop);margin-left:6px}
 #menu{position:fixed;inset:0;z-index:60;background:var(--esp);color:#fff;display:grid;grid-template-columns:1.1fr 1fr;opacity:0;visibility:hidden;transition:.35s}
 #menu.on{opacity:1;visibility:visible}
-#menu nav{padding:90px 7vw;display:flex;flex-direction:column;gap:6px;justify-content:center}
-#menu nav a{font:400 clamp(38px,6vw,72px) 'Caprasimo';text-decoration:none;color:var(--blush);transition:color .2s,transform .2s}
-#menu nav a:hover{color:var(--honey);transform:translateX(8px)}
+#menu nav{padding:90px 6vw 40px;display:flex;flex-direction:column;gap:10px;justify-content:center;overflow-y:auto}
+#menu .mh{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--honey);margin-bottom:6px}
+#menu nav>a{display:grid;grid-template-columns:72px 1fr auto;gap:16px;align-items:center;text-decoration:none;color:#fff;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:10px 16px 10px 10px;transform:translateY(14px);opacity:0;transition:background .2s,transform .45s cubic-bezier(.2,.7,.2,1),opacity .45s}
+#menu.on nav>a{transform:none;opacity:1}
+#menu.on nav>a:nth-of-type(2){transition-delay:.06s}#menu.on nav>a:nth-of-type(3){transition-delay:.12s}#menu.on nav>a:nth-of-type(4){transition-delay:.18s}
+#menu nav>a:hover,#menu nav>a:active{background:rgba(215,154,74,.18)}
+#menu nav>a img{width:72px;height:72px;border-radius:14px;object-fit:cover}
+#menu nav>a b{display:block;font:400 clamp(26px,3vw,38px) 'Caprasimo';color:var(--blush);line-height:1.05}
+#menu nav>a small{display:block;font-size:14px;color:#d9bdb3;margin-top:2px}
+#menu nav>a em{font-style:normal;font-weight:700;color:var(--honey);font-size:14px}
+#menu .mq{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+#menu .mq a{background:var(--cop);color:#fff;text-decoration:none;text-align:center;font-weight:700;border-radius:40px;padding:13px 6px;font-size:15px}
+#menu .mq a+a{background:transparent;border:1.5px solid rgba(255,255,255,.35)}
 #menu .mi{background:url(img/s-boho.webp) center/cover}
 #menu .x{position:absolute;top:18px;left:18px;background:var(--cop);color:#fff;border:0;border-radius:40px;padding:12px 20px;font:700 15px 'Host Grotesk';cursor:pointer}
-#menu .ml{font-size:15px;color:#e8cfc6;margin-top:28px}
+#menu .ml{font-size:14px;color:#d9bdb3;margin-top:12px}
 /* hero */
 .hero{position:relative;height:100svh;min-height:600px;display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--esp);overflow:hidden}
 .hp{position:relative;overflow:hidden}
@@ -99,13 +109,22 @@ section{scroll-margin-top:20px}
 .pick h2{color:#fff}.pick h2 em{font-style:normal;color:var(--honey)}
 .pick .lede{color:#e8cfc6;max-width:540px;margin:14px 0 40px;font-size:18px}
 .pk{display:grid;grid-template-columns:300px 1fr;gap:56px;align-items:start}
-.fig{position:relative;background:#3a221c;border-radius:28px;padding:20px 20px 10px}
-.fig svg{width:100%;height:auto;display:block}
-.fig .ln{cursor:pointer}
-.fig .ln line{stroke:#7b5a50;stroke-width:2;stroke-dasharray:5 5}
-.fig .ln text{fill:#d9bdb3;font:700 13px 'Host Grotesk'}
-.fig .ln.on line{stroke:var(--honey);stroke-dasharray:none;stroke-width:3}
+.fig{position:relative;background:#3a221c;border-radius:28px;padding:16px 16px 14px;user-select:none;-webkit-user-select:none}
+.fig svg{width:100%;height:auto;display:block;touch-action:none;cursor:ns-resize}
+.fig .ln line{stroke:#7b5a50;stroke-width:1.5;stroke-dasharray:4 5}
+.fig .ln{pointer-events:none}.fig .ln text{fill:#e6cfc6;font:700 12px 'Host Grotesk';paint-order:stroke;stroke:#3a221c;stroke-width:5px;stroke-linejoin:round}
+.fig .ln.on line{stroke:var(--honey);stroke-dasharray:none;stroke-width:2.5}
 .fig .ln.on text{fill:var(--honey)}
+#braids .br{transform-box:fill-box;transform-origin:50% 0;animation:sway 3.2s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+.fhint{display:flex;align-items:center;gap:8px;color:#f1d9cf;font-size:13.5px;font-weight:700;margin:0 0 8px 4px}
+.fhint i{width:10px;height:10px;border-radius:50%;background:var(--honey);box-shadow:0 0 0 0 rgba(215,154,74,.7);animation:ping 1.6s infinite}
+@keyframes ping{to{box-shadow:0 0 0 12px rgba(215,154,74,0)}}
+.fhint.gone{opacity:.0;transition:opacity .4s}
+.lbtns{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.lbtns button{border:1.5px solid rgba(255,255,255,.2);background:transparent;color:#f1d9cf;border-radius:30px;padding:9px 2px;font:700 13px 'Host Grotesk';cursor:pointer}
+.lbtns button.on{background:var(--honey);border-color:var(--honey);color:var(--esp)}
+@media (prefers-reduced-motion:reduce){#braids .br{animation:none}}
 #braidLen{transition:all .5s cubic-bezier(.2,.7,.2,1)}
 .q{margin-bottom:26px}
 .q h3{font:700 14px 'Host Grotesk';letter-spacing:.12em;text-transform:uppercase;color:var(--honey);margin-bottom:12px}
@@ -162,7 +181,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .hc p{font-size:16.5px}
   .brand{font-size:16px;padding:8px 14px}.brand small{display:none}
   #menu{grid-template-columns:1fr}#menu .mi{display:none}
-  #menu nav{padding:90px 26px}
+  #menu nav{padding:84px 18px 28px;justify-content:flex-start}
   .hands,.look,.pick,.chat,.visit{padding:70px 0}
   .wrap{padding:0 20px}
   .hands .wrap,.chat .wrap,.pk,.vg{grid-template-columns:1fr;gap:34px}
@@ -171,7 +190,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .lb{grid-template-columns:1fr 1fr;grid-template-rows:340px 220px}
   .lb figure:first-child{grid-column:span 2;grid-row:auto}
   .lb figure:nth-child(n+4){display:none}
-  .fig{max-width:260px}
+  .fig{max-width:330px;width:100%;margin:0 auto}
   .phone{justify-self:stretch}
   .week{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.day{font-size:10.5px;padding:8px 2px}.day b{font-size:12px}
 }
@@ -188,8 +207,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <div id="menu" aria-hidden="true">
   <button class="x" id="mx">✕ Close</button>
   <nav>
-    <a href="#styles">Styles</a><a href="#ask">Ask for a price</a><a href="#reviews">Reviews</a><a href="#visit">Visit</a>
-    <div class="ml">4879 Rockbridge Rd, Ste C, Stone Mountain · <a href="sms:+17704079939">770-407-9939</a></div>
+    <div class="mh">Kekeli · Stone Mountain</div>
+    <a href="#styles"><img src="img/s-boho.webp" alt=""><span><b>Styles</b><small>Real braids from our chair</small></span><em>01</em></a>
+    <a href="#ask"><img src="img/s-knotless.webp" alt=""><span><b>Get a price</b><small>Pick style + length, we text back</small></span><em>02</em></a>
+    <a href="#reviews"><img src="img/hero-kid.webp" alt=""><span><b>Reviews</b><small>5.0 from 106 Google reviews</small></span><em>03</em></a>
+    <a href="#visit"><img src="img/s-twists.webp" alt=""><span><b>Visit</b><small>Hours, map and directions</small></span><em>04</em></a>
+    <div class="mq"><a href="sms:+17704079939">Text</a><a href="tel:+17704079939">Call</a><a href="https://wa.me/17704079939" target="_blank" rel="noopener">WhatsApp</a></div>
+    <div class="ml">4879 Rockbridge Rd, Ste C, Stone Mountain · 770-407-9939</div>
   </nav>
   <div class="mi" role="img" aria-label="Red boho knotless braids"></div>
 </div>
@@ -259,15 +283,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <p class="lede rv">Pick a length and a style. We'll write the text for you. Send a photo of the look too, and we'll reply with a price and a time.</p>
     <div class="pk">
       <div class="fig rv">
-        <svg viewBox="0 0 240 360" aria-label="Choose a braid length">
-          <circle cx="120" cy="60" r="34" fill="#5a3a31"/>
-          <path d="M70 140c0-30 22-44 50-44s50 14 50 44v220H70z" fill="#4a2e27"/>
-          <path id="braidLen" d="M88 60 L88 150 M104 60 L104 150 M136 60 L136 150 M152 60 L152 150" stroke="#b8401f" stroke-width="9" stroke-linecap="round" stroke-dasharray="3 6"/>
-          <g class="ln" data-l="Shoulder length" data-y="120"><line x1="40" x2="200" y1="120" y2="120"/><text x="202" y="124" text-anchor="end" dy="-8">Shoulder</text></g>
-          <g class="ln on" data-l="Mid-back length" data-y="190"><line x1="40" x2="200" y1="190" y2="190"/><text x="202" y="194" text-anchor="end" dy="-8">Mid-back</text></g>
-          <g class="ln" data-l="Waist length" data-y="260"><line x1="40" x2="200" y1="260" y2="260"/><text x="202" y="264" text-anchor="end" dy="-8">Waist</text></g>
-          <g class="ln" data-l="Hip / butt length" data-y="330"><line x1="40" x2="200" y1="330" y2="330"/><text x="202" y="334" text-anchor="end" dy="-8">Hip</text></g>
+        <div class="fhint" id="fhint"><i></i>Tap or drag to pick the length</div>
+        <svg id="figsv" viewBox="0 0 240 360" aria-label="Braid length picker: tap or drag on the figure">
+          <defs><linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b4436"/><stop offset="1" stop-color="#4a2e27"/></linearGradient></defs>
+          <path d="M62 150c0-34 26-50 58-50s58 16 58 50v210H62z" fill="url(#skin)"/>
+          <ellipse cx="120" cy="62" rx="44" ry="48" fill="#3b2019"/>
+          <g id="braids"></g>
+          <g class="ln" data-l="Shoulder length" data-y="128"><line x1="18" x2="222" y1="128" y2="128"/><text x="222" y="122" text-anchor="end">Shoulder</text></g>
+          <g class="ln on" data-l="Mid-back length" data-y="196"><line x1="18" x2="222" y1="196" y2="196"/><text x="222" y="190" text-anchor="end">Mid-back</text></g>
+          <g class="ln" data-l="Waist length" data-y="262"><line x1="18" x2="222" y1="262" y2="262"/><text x="222" y="256" text-anchor="end">Waist</text></g>
+          <g class="ln" data-l="Hip / butt length" data-y="328"><line x1="18" x2="222" y1="328" y2="328"/><text x="222" y="322" text-anchor="end">Hip</text></g>
         </svg>
+        <div class="lbtns" id="lbtns"><button data-i="0">Shoulder</button><button class="on" data-i="1">Mid-back</button><button data-i="2">Waist</button><button data-i="3">Hip</button></div>
       </div>
       <div class="rv" style="transition-delay:.1s">
         <div class="q"><h3>Style</h3><div class="chips" id="cs">
@@ -330,7 +357,7 @@ let turn=0;setInterval(()=>{const p=pans[turn%pans.length];const im=[...p.queryS
 const menu=document.getElementById('menu');
 document.getElementById('mb').onclick=()=>{menu.classList.add('on');menu.setAttribute('aria-hidden','false')};
 const close=()=>{menu.classList.remove('on');menu.setAttribute('aria-hidden','true')};
-document.getElementById('mx').onclick=close;menu.querySelectorAll('nav a').forEach(a=>a.onclick=close);
+document.getElementById('mx').onclick=close;menu.querySelectorAll('nav>a').forEach(a=>a.onclick=close);
 // reveal
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.rv:not(.hero .rv)').forEach(e=>io.observe(e));
@@ -341,8 +368,28 @@ const fab=document.getElementById('fab');addEventListener('scroll',()=>fab.class
 let len='Mid-back length';
 const pick=(id)=>{const g=document.getElementById(id);g.querySelectorAll('button').forEach(b=>b.onclick=()=>{g.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');write()})};
 ['cs','cw','cd'].forEach(pick);
-const bl=document.getElementById('braidLen');
-document.querySelectorAll('.ln').forEach(g=>g.onclick=()=>{document.querySelectorAll('.ln').forEach(x=>x.classList.remove('on'));g.classList.add('on');len=g.dataset.l;const y=+g.dataset.y+12;bl.setAttribute('d',`M88 60 L88 ${y} M104 60 L104 ${y} M136 60 L136 ${y} M152 60 L152 ${y}`);write()});
+// braid figure: draw real plaits, tap/drag to set length
+const LENS=[...document.querySelectorAll('.ln')].map(g=>({l:g.dataset.l,y:+g.dataset.y,g}));
+const bg=document.getElementById('braids'),sv=document.getElementById('figsv'),NS='http://www.w3.org/2000/svg';
+const ROOTS=[];for(let i=0;i<11;i++){const t=i/10;ROOTS.push({x:82+t*76,y:44+Math.pow(Math.abs(t-.5)*2,1.6)*34,c:i%3===1?'#d79a4a':'#b8401f'})}
+let cur=196,goal=196,raf=0;
+function draw(L){bg.innerHTML='';ROOTS.forEach((r,i)=>{const g=document.createElementNS(NS,'g');g.setAttribute('class','br');g.style.animationDelay=(-i*.37)+'s';
+  const end=L-Math.abs(i-5)*2.2,spread=(r.x-120)*.18;let k=0;
+  for(let y=r.y;y<end;y+=7,k++){const p=(y-r.y)/Math.max(1,end-r.y);const x=r.x+spread*p;const e=document.createElementNS(NS,'ellipse');
+    e.setAttribute('cx',x.toFixed(1));e.setAttribute('cy',y.toFixed(1));e.setAttribute('rx','3.6');e.setAttribute('ry','5.2');e.setAttribute('fill',k%2?r.c:'#3b2019');e.setAttribute('stroke',r.c);e.setAttribute('stroke-width','1.6');
+    e.setAttribute('transform',`rotate(${k%2?28:-28} ${x.toFixed(1)} ${y.toFixed(1)})`);g.appendChild(e)}
+  const ex=r.x+spread,cl=document.createElementNS(NS,'path');cl.setAttribute('d',`M${ex} ${end} q-5 6 0 10 q5 4 0 9`);cl.setAttribute('fill','none');cl.setAttribute('stroke',r.c);cl.setAttribute('stroke-width','2.4');cl.setAttribute('stroke-linecap','round');g.appendChild(cl);
+  bg.appendChild(g)})}
+function anim(){cur+=(goal-cur)*.18;if(Math.abs(goal-cur)<.5)cur=goal;draw(cur);if(cur!==goal)raf=requestAnimationFrame(anim);else raf=0}
+function setLen(y,snap){y=Math.max(110,Math.min(340,y));let n=LENS.reduce((a,b)=>Math.abs(b.y-y)<Math.abs(a.y-y)?b:a);goal=snap?n.y:y;
+  LENS.forEach(o=>o.g.classList.toggle('on',o===n));document.querySelectorAll('#lbtns button').forEach((b,i)=>b.classList.toggle('on',LENS[i]===n));
+  if(len!==n.l){len=n.l;write()}if(!raf)raf=requestAnimationFrame(anim)}
+const svgY=e=>{const r=sv.getBoundingClientRect();return (e.clientY-r.top)/r.height*360};
+let drag=false;sv.addEventListener('pointerdown',e=>{drag=true;sv.setPointerCapture(e.pointerId);setLen(svgY(e),false);document.getElementById('fhint').classList.add('gone')});
+sv.addEventListener('pointermove',e=>{if(drag)setLen(svgY(e),false)});
+const up=e=>{if(drag){drag=false;setLen(svgY(e),true)}};sv.addEventListener('pointerup',up);sv.addEventListener('pointercancel',up);
+document.querySelectorAll('#lbtns button').forEach(b=>b.onclick=()=>{setLen(LENS[+b.dataset.i].y,true);document.getElementById('fhint').classList.add('gone')});
+draw(cur);
 const on=id=>document.querySelector('#'+id+' .on').textContent;
 function write(){const who=on('cw'),s=on('cs'),d=on('cd');
   const forw=who==='Me'?'':who==='My child'?' for my child':' for me and my child';
