@@ -116,7 +116,7 @@ section{scroll-margin-top:20px}
 .fig .ln.on line{stroke:var(--honey);stroke-dasharray:none;stroke-width:2.5}
 .fig .ln.on text{fill:var(--honey)}
 #braids .br{transform-box:fill-box;transform-origin:50% 0;animation:sway 3.2s ease-in-out infinite alternate}
-@keyframes sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+@keyframes sway{from{transform:rotate(-.8deg)}to{transform:rotate(.8deg)}}
 .fhint{display:flex;align-items:center;gap:8px;color:#f1d9cf;font-size:13.5px;font-weight:700;margin:0 0 8px 4px}
 .fhint i{width:10px;height:10px;border-radius:50%;background:var(--honey);box-shadow:0 0 0 0 rgba(215,154,74,.7);animation:ping 1.6s infinite}
 @keyframes ping{to{box-shadow:0 0 0 12px rgba(215,154,74,0)}}
@@ -286,9 +286,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <div class="fhint" id="fhint"><i></i>Tap or drag to pick the length</div>
         <svg id="figsv" viewBox="0 0 240 360" aria-label="Braid length picker: tap or drag on the figure">
           <defs><linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b4436"/><stop offset="1" stop-color="#4a2e27"/></linearGradient></defs>
-          <path d="M62 150c0-34 26-50 58-50s58 16 58 50v210H62z" fill="url(#skin)"/>
-          <ellipse cx="120" cy="62" rx="44" ry="48" fill="#3b2019"/>
-          <g id="braids"></g>
+          <path d="M14 360V214c0-38 22-58 58-66l30-8c6-2 9-8 9-14V98h18v26c0 6 3 12 9 14l30 8c36 8 58 28 58 66v146z" fill="url(#skin)"/>
+          <ellipse cx="79" cy="70" rx="6" ry="11" fill="#5c3a2e"/><ellipse cx="161" cy="70" rx="6" ry="11" fill="#5c3a2e"/>
+          <ellipse cx="120" cy="60" rx="42" ry="47" fill="#5a3a31"/>
+          <g id="parts" stroke="#3b2019" stroke-width="1.2" fill="none" opacity=".9"></g>
+          <defs><clipPath id="lenclip"><rect id="lenrect" x="0" y="0" width="240" height="196"/></clipPath></defs>
+          <g id="braids" clip-path="url(#lenclip)"></g><g id="tails"></g>
           <g class="ln" data-l="Shoulder length" data-y="128"><line x1="18" x2="222" y1="128" y2="128"/><text x="222" y="122" text-anchor="end">Shoulder</text></g>
           <g class="ln on" data-l="Mid-back length" data-y="196"><line x1="18" x2="222" y1="196" y2="196"/><text x="222" y="190" text-anchor="end">Mid-back</text></g>
           <g class="ln" data-l="Waist length" data-y="262"><line x1="18" x2="222" y1="262" y2="262"/><text x="222" y="256" text-anchor="end">Waist</text></g>
@@ -368,20 +371,31 @@ const fab=document.getElementById('fab');addEventListener('scroll',()=>fab.class
 let len='Mid-back length';
 const pick=(id)=>{const g=document.getElementById(id);g.querySelectorAll('button').forEach(b=>b.onclick=()=>{g.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');write()})};
 ['cs','cw','cd'].forEach(pick);
-// braid figure: draw real plaits, tap/drag to set length
+// braid figure: back view of a head, braids from parted rows, tap/drag to set length
 const LENS=[...document.querySelectorAll('.ln')].map(g=>({l:g.dataset.l,y:+g.dataset.y,g}));
-const bg=document.getElementById('braids'),sv=document.getElementById('figsv'),NS='http://www.w3.org/2000/svg';
-const NB=19,ROOTS=[];for(let i=0;i<NB;i++){const t=i/(NB-1);ROOTS.push({x:78+t*84,y:30+Math.pow(Math.abs(t-.5)*2,1.7)*40,c:i%3===1?'#d79a4a':'#b8401f'})}
+const bg=document.getElementById('braids'),tg=document.getElementById('tails'),sv=document.getElementById('figsv'),NS='http://www.w3.org/2000/svg',lr=document.getElementById('lenrect');
+const CX=120,CY=60,RX=42,RY=47,NAPE=104,COLS=['#b8401f','#c4552a','#d79a4a','#a8391b'];
+const mk=(t,at)=>{const e=document.createElementNS(NS,t);for(const k in at)e.setAttribute(k,at[k]);return e};
+// parted rows on the scalp (lower rows first so upper braids lie on top)
+const ROWS=[[96,7],[82,8],[66,8],[50,7],[34,6],[20,4]];const BR=[];const parts=document.getElementById('parts');
+ROWS.forEach(([y,n],ri)=>{const half=RX*Math.sqrt(Math.max(0,1-((y-CY)/RY)**2))*.92;
+  parts.appendChild(mk('path',{d:`M${(CX-half).toFixed(1)} ${y+7} Q${CX} ${y+10} ${(CX+half).toFixed(1)} ${y+7}`}));
+  for(let i=0;i<n;i++){const t=n===1?.5:i/(n-1),x=CX-half+t*2*half;
+    if(i<n-1)parts.appendChild(mk('path',{d:`M${(x+half/(n-1)).toFixed(1)} ${y-6} L${(x+half/(n-1)).toFixed(1)} ${y+7}`}));
+    BR.push({x,y,ri,c:COLS[(i+ri)%COLS.length]})}});
+// build each braid once at full (hip) length; the clip rect shows the chosen length
+BR.forEach((r,i)=>{const g=mk('g',{class:'br'});g.style.animationDelay=(-i*.29)+'s';
+  const hang=CX+(r.x-CX)*1.45, end=352,ZN=NAPE+34;let k=0;
+  for(let y=r.y;y<end;y+=5.5,k++){let x;
+    if(y<ZN){const p=(y-r.y)/Math.max(1,ZN-r.y);x=r.x+(hang-r.x)*(1-Math.cos(Math.PI*p))/2}else x=hang+(hang-CX)*.08*(y-ZN)/50;
+    g.appendChild(mk('ellipse',{cx:x.toFixed(1),cy:y.toFixed(1),rx:2.5,ry:3.9,fill:k%2?r.c:'#2e1812',stroke:r.c,'stroke-width':1.1,transform:`rotate(${k%2?30:-30} ${x.toFixed(1)} ${y.toFixed(1)})`}))}
+  r.hang=hang;bg.appendChild(g)});
 let cur=196,goal=196,raf=0;
-function draw(L){bg.innerHTML='';ROOTS.forEach((r,i)=>{const g=document.createElementNS(NS,'g');g.setAttribute('class','br');g.style.animationDelay=(-i*.37)+'s';
-  const end=L-Math.abs(i-(NB-1)/2)*1.3,spread=(r.x-120)*.28;let k=0;
-  for(let y=r.y;y<end;y+=6,k++){const p=(y-r.y)/Math.max(1,end-r.y);const x=r.x+spread*p;const e=document.createElementNS(NS,'ellipse');
-    e.setAttribute('cx',x.toFixed(1));e.setAttribute('cy',y.toFixed(1));e.setAttribute('rx','2.7');e.setAttribute('ry','4.4');e.setAttribute('fill',k%2?r.c:'#3b2019');e.setAttribute('stroke',r.c);e.setAttribute('stroke-width','1.3');
-    e.setAttribute('transform',`rotate(${k%2?28:-28} ${x.toFixed(1)} ${y.toFixed(1)})`);g.appendChild(e)}
-  const ex=r.x+spread,cl=document.createElementNS(NS,'path');cl.setAttribute('d',`M${ex} ${end} q-5 6 0 10 q5 4 0 9`);cl.setAttribute('fill','none');cl.setAttribute('stroke',r.c);cl.setAttribute('stroke-width','2.4');cl.setAttribute('stroke-linecap','round');g.appendChild(cl);
-  bg.appendChild(g)})}
+function draw(L){lr.setAttribute('height',L.toFixed(1));tg.innerHTML='';
+  BR.forEach((r,i)=>{const x=r.hang+(r.hang-CX)*.08*Math.max(0,L-NAPE-34)/50,e=L-1;
+    tg.appendChild(mk('path',{d:`M${x.toFixed(1)} ${e.toFixed(1)} q-4 5 0 9 q4 4 -1 9`,fill:'none',stroke:r.c,'stroke-width':1.8,'stroke-linecap':'round'}))})}
 function anim(){cur+=(goal-cur)*.18;if(Math.abs(goal-cur)<.5)cur=goal;draw(cur);if(cur!==goal)raf=requestAnimationFrame(anim);else raf=0}
-function setLen(y,snap){y=Math.max(110,Math.min(340,y));let n=LENS.reduce((a,b)=>Math.abs(b.y-y)<Math.abs(a.y-y)?b:a);goal=snap?n.y:y;
+function setLen(y,snap){y=Math.max(112,Math.min(340,y));let n=LENS.reduce((a,b)=>Math.abs(b.y-y)<Math.abs(a.y-y)?b:a);goal=snap?n.y:y;
   LENS.forEach(o=>o.g.classList.toggle('on',o===n));document.querySelectorAll('#lbtns button').forEach((b,i)=>b.classList.toggle('on',LENS[i]===n));
   if(len!==n.l){len=n.l;write()}if(!raf)raf=requestAnimationFrame(anim)}
 const svgY=e=>{const r=sv.getBoundingClientRect();return (e.clientY-r.top)/r.height*360};
